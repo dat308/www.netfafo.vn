@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Chi Tiết Sản Phẩm – Ẩm Thực Hội An</title>
+  <meta name="description" content="Chi tiết sản phẩm đặc sản Hội An đóng hộp – hương vị phố cổ giao toàn quốc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+      <div class="logo-text">
+        <strong>Ẩm Thực Hội An</strong>
+        <span>Đặc Sản Đóng Hộp</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Trang Chủ</a>
+      <a href="products.html">Sản Phẩm</a>
+      <a href="news.html">Tin Tức</a>
+      <a href="contact.html">Liên Hệ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" aria-label="Giỏ hàng">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge hidden">0</span>
+      </button>
+      <button class="menu-toggle" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="nav-overlay"></div>
+<nav class="mobile-nav">
+  <button class="mobile-nav-close" aria-label="Đóng menu"><i class="fas fa-times"></i></button>
+  <a href="index.html">Trang Chủ</a>
+  <a href="products.html">Sản Phẩm</a>
+  <a href="news.html">Tin Tức</a>
+  <a href="contact.html">Liên Hệ</a>
+</nav>
+
+<!-- PAGE BANNER -->
+<section class="page-banner" style="padding: 100px 0 36px">
+  <div class="container">
+    <h1 id="pd-page-title" style="font-size:clamp(1.3rem,3vw,1.9rem)">Đang tải...</h1>
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <a href="index.html"><i class="fas fa-home"></i> Trang Chủ</a>
+      <i class="fas fa-chevron-right"></i>
+      <a href="products.html">Sản Phẩm</a>
+      <i class="fas fa-chevron-right"></i>
+      <span id="pd-bread-name">...</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MAIN PRODUCT DETAIL
+════════════════════════════════════════════ -->
+<section class="product-detail-section">
+  <div class="container">
+
+    <!-- Not Found -->
+    <div id="pd-not-found" style="display:none;text-align:center;padding:80px 20px">
+      <i class="fas fa-search" style="font-size:3.5rem;color:var(--border);display:block;margin-bottom:20px"></i>
+      <h2 style="color:var(--dark);margin-bottom:12px">Không tìm thấy sản phẩm</h2>
+      <p style="color:var(--text-light);margin-bottom:28px">
+        Sản phẩm bạn tìm kiếm không tồn tại hoặc đã bị gỡ bỏ.
+      </p>
+      <a href="products.html" class="btn btn-primary">
+        <i class="fas fa-arrow-left"></i> Xem Tất Cả Sản Phẩm
+      </a>
+    </div>
+
+    <!-- Product Detail Layout -->
+    <div id="pd-main" class="product-detail-layout">
+
+      <!-- ── LEFT: Image Gallery ── -->
+      <div class="product-gallery animate-on-scroll">
+        <div class="gallery-main">
+          <img id="pd-main-img" src="" alt="" loading="eager">
+        </div>
+        <div class="gallery-thumbs" id="pd-thumbs"></div>
+      </div>
+
+      <!-- ── RIGHT: Product Info ── -->
+      <div class="product-detail-info animate-on-scroll">
+
+        <!-- Badges -->
+        <div class="pd-badges" id="pd-badges"></div>
+
+        <!-- Name -->
+        <h1 class="pd-name" id="pd-name"></h1>
+
+        <!-- Rating -->
+        <div class="product-rating">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+          <span class="rating-count">4.5 / 5 (42 đánh giá)</span>
+          <span class="rating-sep">|</span>
+          <span class="sold-count"><i class="fas fa-check-circle"></i> Đã bán 230+</span>
+        </div>
+
+        <!-- Price -->
+        <div class="product-detail-price" id="pd-price"></div>
+
+        <!-- Short Description -->
+        <p class="pd-short-desc" id="pd-short-desc"></p>
+
+        <!-- Quick Info Table -->
+        <div class="product-quick-info" id="pd-quick-info"></div>
+
+        <!-- Quantity Selector -->
+        <div class="pd-qty-wrap">
+          <span class="pd-qty-label">Số lượng:</span>
+          <div class="qty-control">
+            <button onclick="changeDetailQty(-1)" aria-label="Giảm số lượng">
+              <i class="fas fa-minus"></i>
+            </button>
+            <span id="pd-qty">1</span>
+            <button onclick="changeDetailQty(1)" aria-label="Tăng số lượng">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="pd-add-cart-btn" onclick="addDetailToCart(this)">
+            <i class="fas fa-cart-plus"></i> Thêm Vào Giỏ
+          </button>
+          <button class="btn btn-dark" onclick="buyNow()">
+            <i class="fas fa-bolt"></i> Mua Ngay
+          </button>
+        </div>
+
+        <!-- Delivery Guarantee -->
+        <div style="background:var(--cream);border-radius:var(--radius-sm);padding:14px 16px;border:1px solid var(--border);margin-bottom:18px">
+          <div style="display:flex;gap:10px;margin-bottom:8px;align-items:center;font-size:.85rem">
+            <i class="fas fa-truck" style="color:var(--gold)"></i>
+            <span><strong style="color:var(--dark)">Miễn phí vận chuyển</strong> cho đơn từ 300.000đ · Giao 2–5 ngày</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;font-size:.85rem">
+            <i class="fas fa-shield-alt" style="color:var(--gold)"></i>
+            <span>Đổi trả trong <strong style="color:var(--dark)">7 ngày</strong> nếu hàng lỗi hoặc không đúng mô tả</span>
+          </div>
+        </div>
+
+        <!-- Share -->
+        <div class="product-share">
+          <span>Chia sẻ:</span>
+          <a href="#" class="share-btn" title="Chia sẻ Facebook" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="share-btn" title="Chia sẻ Twitter" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <button class="share-btn" onclick="copyLink()" title="Sao chép liên kết" aria-label="Sao chép link">
+            <i class="fas fa-link"></i>
+          </button>
+        </div>
+      </div><!-- end product-detail-info -->
+
+    </div><!-- end pd-main -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TABS: Mô tả / Thành phần / Hướng dẫn / Đánh giá
+════════════════════════════════════════════ -->
+<section class="product-tabs-section" id="pd-tabs">
+  <div class="container">
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="description" role="tab" aria-selected="true">
+        <i class="fas fa-align-left"></i> Mô Tả Chi Tiết
+      </button>
+      <button class="tab-btn" data-tab="ingredients" role="tab" aria-selected="false">
+        <i class="fas fa-list-ul"></i> Thành Phần
+      </button>
+      <button class="tab-btn" data-tab="howto" role="tab" aria-selected="false">
+        <i class="fas fa-fire-burner"></i> Hướng Dẫn Chế Biến
+      </button>
+      <button class="tab-btn" data-tab="reviews" role="tab" aria-selected="false">
+        <i class="fas fa-star"></i> Đánh Giá (42)
+      </button>
+    </nav>
+
+    <!-- Tab: Description -->
+    <div id="tab-description" class="tab-panel active" role="tabpanel"></div>
+
+    <!-- Tab: Ingredients -->
+    <div id="tab-ingredients" class="tab-panel" role="tabpanel"></div>
+
+    <!-- Tab: How To -->
+    <div id="tab-howto" class="tab-panel" role="tabpanel"></div>
+
+    <!-- Tab: Reviews (static) -->
+    <div id="tab-reviews" class="tab-panel" role="tabpanel">
+      <div class="reviews-list">
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <div class="reviewer-name">
+                <i class="fas fa-user-circle" style="color:var(--gold)"></i> Nguyễn Thị Lan
+              </div>
+              <div style="font-size:.76rem;color:var(--text-light);margin-top:2px">TP. Hồ Chí Minh</div>
+            </div>
+            <span class="review-date">02/06/2026</span>
+          </div>
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="review-text">
+            Tuyệt vời! Đúng vị Hội An, giao hàng nhanh chỉ 2 ngày là tới. Mì mềm vừa,
+            nước sốt đậm đà, rau sống tươi mát. Cả nhà ai cũng khen. Sẽ mua lại và
+            giới thiệu cho bạn bè! 🌟
+          </p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <div class="reviewer-name">
+                <i class="fas fa-user-circle" style="color:var(--gold)"></i> Trần Minh Hoàng
+              </div>
+              <div style="font-size:.76rem;color:var(--text-light);margin-top:2px">Hà Nội</div>
+            </div>
+            <span class="review-date">28/05/2026</span>
+          </div>
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="review-text">
+            Mua làm quà cho bố mẹ nhân dịp lễ, ông bà rất thích. Đóng gói đẹp, hộp
+            cứng chắc chắn không bị hỏng khi vận chuyển từ Hội An ra Hà Nội.
+            Hương vị ngon đúng chất Quảng Nam. Cảm ơn shop rất nhiều!
+          </p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <div class="reviewer-name">
+                <i class="fas fa-user-circle" style="color:var(--gold)"></i> Lê Thu Hà
+              </div>
+              <div style="font-size:.76rem;color:var(--text-light);margin-top:2px">Đà Nẵng</div>
+            </div>
+            <span class="review-date">15/05/2026</span>
+          </div>
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+          </div>
+          <p class="review-text">
+            Sản phẩm ngon, giao hàng đúng hẹn. Mình hơi tiếc phần rau sống ăn kèm
+            hơi ít so với kỳ vọng. Nhưng nhìn chung rất hài lòng, chắc chắn sẽ ủng hộ
+            shop tiếp tục!
+          </p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div>
+              <div class="reviewer-name">
+                <i class="fas fa-user-circle" style="color:var(--gold)"></i> Phạm Quốc Anh
+              </div>
+              <div style="font-size:.76rem;color:var(--text-light);margin-top:2px">Cần Thơ</div>
+            </div>
+            <span class="review-date">08/05/2026</span>
+          </div>
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="review-text">
+            Ngon không thua gì ăn tại Hội An! Mình đã đi du lịch Hội An và ghiền vị
+            Cao Lầu từ đó. Tìm mãi mới thấy shop này bán online giao tận miền Tây.
+            Phí ship hơi cao nhưng xứng đáng. Cảm ơn!
+          </p>
+        </div>
+      </div>
+    </div><!-- end tab-reviews -->
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     RELATED PRODUCTS
+════════════════════════════════════════════ -->
+<section class="products-section" style="padding-top:60px">
+  <div class="container">
+    <div class="section-title">
+      <div class="label">Có Thể Bạn Thích</div>
+      <h2>Sản Phẩm Liên Quan</h2>
+      <div class="divider"><i class="fas fa-star"></i></div>
+    </div>
+    <div class="products-grid" id="pd-related"></div>
+    <div class="view-all-wrap animate-on-scroll">
+      <a href="products.html" class="btn btn-dark">
+        <i class="fas fa-th-large"></i> Xem Tất Cả Sản Phẩm
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+          <div class="logo-text">
+            <strong>Ẩm Thực Hội An</strong>
+            <span>Đặc Sản Đóng Hộp</span>
+          </div>
+        </a>
+        <p>Mang hương vị phố cổ Hội An đến mọi nơi trên đất nước Việt Nam.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sản Phẩm</h4>
+        <ul class="footer-links">
+          <li><a href="products.html?cat=mon-kho"><i class="fas fa-chevron-right"></i> Món Khô Đóng Hộp</a></li>
+          <li><a href="products.html?cat=an-vat"><i class="fas fa-chevron-right"></i> Ăn Vặt Đường Phố</a></li>
+          <li><a href="products.html?cat=gia-vi"><i class="fas fa-chevron-right"></i> Gia Vị Đặc Sản</a></li>
+          <li><a href="products.html?cat=qua-tang"><i class="fas fa-chevron-right"></i> Hộp Quà Tặng</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Thông Tin</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Trang Chủ</a></li>
+          <li><a href="news.html"><i class="fas fa-chevron-right"></i> Tin Tức</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Liên Hệ</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Chính Sách Giao Hàng</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Hệ</h4>
+        <div class="footer-contact-items">
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Trần Phú, Phố Cổ Hội An, Quảng Nam</span>
+          </div>
+          <div class="footer-contact-item"><i class="fas fa-phone"></i><span>0905 123 456</span></div>
+          <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@amthuchoian.vn</span></div>
+          <div class="footer-contact-item"><i class="fas fa-clock"></i><span>7:00 – 21:00 mỗi ngày</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ẩm Thực Hội An. Bản quyền thuộc về chúng tôi.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Chính sách bảo mật</a>
+      <a href="#">Điều khoản sử dụng</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay"></div>
+<aside class="cart-sidebar" aria-label="Giỏ hàng">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> Giỏ Hàng</h3>
+    <button class="cart-close" aria-label="Đóng"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-row"><span>Tạm tính:</span><span class="cart-grand-total">0đ</span></div>
+    <div class="cart-row"><span>Phí vận chuyển:</span><span class="shipping-price">35.000đ</span></div>
+    <div class="cart-row total"><span>Tổng cộng:</span><span class="cart-grand-total">0đ</span></div>
+    <button class="cart-checkout-btn">
+      <i class="fas fa-credit-card"></i> Tiến Hành Đặt Hàng
+    </button>
+    <p class="cart-note"><i class="fas fa-truck"></i> Miễn phí ship đơn từ 300.000đ</p>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" aria-label="Đóng"><i class="fas fa-times"></i></button>
+    <h3><i class="fas fa-receipt" style="color:var(--gold);margin-right:10px"></i>Xác Nhận Đặt Hàng</h3>
+    <div class="order-summary-box">
+      <h4>Tóm tắt đơn hàng</h4>
+      <ul class="order-summary-list"></ul>
+      <div class="order-total-line"><span>Phí ship:</span><span class="modal-shipping">35.000đ</span></div>
+      <div class="order-total-line">
+        <span>Tổng thanh toán:</span><span class="order-total" style="font-size:1.2rem">0đ</span>
+      </div>
+    </div>
+    <form class="checkout-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="co-name">Họ và tên *</label>
+          <input type="text" id="co-name" placeholder="Nguyễn Văn A" required>
+        </div>
+        <div class="form-group">
+          <label for="co-phone">Số điện thoại *</label>
+          <input type="tel" id="co-phone" placeholder="09xx xxx xxx" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="checkout-province">Tỉnh / Thành phố *</label>
+        <select id="checkout-province" required></select>
+      </div>
+      <div class="form-group">
+        <label for="co-address">Địa chỉ giao hàng *</label>
+        <input type="text" id="co-address" placeholder="Số nhà, đường, phường/xã, quận/huyện" required>
+      </div>
+      <div class="form-group">
+        <label>Phương thức thanh toán</label>
+        <div style="display:flex;gap:20px;align-items:center;margin-top:4px;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer">
+            <input type="radio" name="payment" value="cod" checked> COD (nhận hàng thanh toán)
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer">
+            <input type="radio" name="payment" value="bank"> Chuyển khoản ngân hàng
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="co-note">Ghi chú (tuỳ chọn)</label>
+        <textarea id="co-note" rows="2" placeholder="Yêu cầu đặc biệt..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary confirm-order-btn" style="width:100%;justify-content:center">
+        <i class="fas fa-check-circle"></i> Xác Nhận Đặt Hàng
+      </button>
+    </form>
+  </div>
+</div>
+
+<button class="scroll-top" aria-label="Lên đầu trang"><i class="fas fa-arrow-up"></i></button>
+
+<!-- ── SCRIPTS ──────────────────────────────────────────────── -->
+<script src="js/main.js"></script>
+<script>
+'use strict';
+
+/* ── Category-specific detail content ─────────────────────── */
+const DETAIL_BY_CATEGORY = {
+  'mon-kho': {
+    weight: '350g / hộp', shelfLife: '12 tháng',
+    servings: '2 người', storage: 'Khô ráo, thoáng mát',
+    description: `
+      <h4>Về Sản Phẩm</h4>
+      <p>Đây là một trong những đặc sản nổi tiếng nhất của vùng đất phố cổ Hội An – Quảng Nam.
+      Được chế biến theo công thức gia truyền từ nhiều thế hệ, mang đến hương vị đặc trưng
+      không nơi nào có được.</p>
+      <p>Mỗi hộp được đóng gói chân không theo tiêu chuẩn VSATTP của Bộ Y Tế, giữ nguyên
+      hương vị tươi ngon. Nguyên liệu chọn lọc kỹ càng từ các vùng trồng trọt tốt nhất
+      tại Quảng Nam.</p>
+      <h4 style="margin-top:20px">Điểm Đặc Biệt</h4>
+      <ul>
+        <li>100% nguyên liệu sạch – không phẩm màu nhân tạo</li>
+        <li>Đóng hộp chân không, bảo quản 12 tháng</li>
+        <li>Chứng nhận VSATTP – an toàn cho cả trẻ em</li>
+        <li>Phù hợp làm quà tặng mọi dịp</li>
+      </ul>`,
+    ingredients: `
+      <h4>Thành Phần Chính</h4>
+      <ul>
+        <li>Mì gạo đặc biệt (chế biến theo phương pháp truyền thống Hội An)</li>
+        <li>Thịt xá xíu / thịt heo tươi chọn lọc</li>
+        <li>Nước tương đen đặc sản Hội An</li>
+        <li>Dầu điều tự nhiên</li>
+        <li>Gia vị: ngũ vị hương, tiêu, tỏi, gừng, ớt khô</li>
+        <li>Rau sống ăn kèm (đóng gói riêng)</li>
+      </ul>
+      <h4 style="margin-top:18px">Giá Trị Dinh Dưỡng (trên 100g)</h4>
+      <p style="font-size:.86rem">
+        Năng lượng: ~320 kcal &nbsp;·&nbsp; Protein: 12g
+        &nbsp;·&nbsp; Carbohydrate: 48g &nbsp;·&nbsp; Chất béo: 8g &nbsp;·&nbsp; Natri: 620mg
+      </p>
+      <p style="margin-top:12px;color:var(--red);font-size:.86rem">
+        ⚠️ Không chứa: Chất bảo quản tổng hợp · Phẩm màu nhân tạo · MSG (bột ngọt)
+      </p>`,
+    howTo: `
+      <h4>Hướng Dẫn Chế Biến</h4>
+      <ol>
+        <li>Mở hộp, lấy các gói nhỏ (mì, nước sốt, rau sống) ra riêng.</li>
+        <li>Đổ mì vào bát, rót nước sôi ngập mì, đậy nắp và chờ <strong>3–5 phút</strong>.</li>
+        <li>Đổ nước ra, để mì ráo.</li>
+        <li>Trộn đều mì với toàn bộ gói nước sốt kèm theo.</li>
+        <li>Bày thịt xá xíu lên trên, xếp rau sống xung quanh.</li>
+        <li>Thêm ớt tươi, chanh tươi theo khẩu vị rồi thưởng thức.</li>
+      </ol>
+      <p style="margin-top:16px;padding:14px 16px;background:var(--cream);border-radius:var(--radius-sm);border-left:3px solid var(--gold);font-size:.88rem">
+        💡 <strong>Mẹo ngon:</strong> Trộn mì khi vẫn còn nóng và ăn ngay.
+        Có thể áp chảo thịt xá xíu 1–2 phút cho thêm thơm ngon.
+      </p>`
+  },
+  'an-vat': {
+    weight: '200g / hộp', shelfLife: '6 tháng',
+    servings: '2–3 người', storage: 'Nhiệt độ phòng, tránh ẩm',
+    description: `
+      <h4>Về Sản Phẩm</h4>
+      <p>Món ăn vặt đặc sắc mang đậm hương vị đường phố phố cổ Hội An. Được chế biến
+      và đóng hộp nguyên vị, giữ trọn độ giòn thơm đặc trưng.</p>
+      <p>Thích hợp để nhâm nhi giờ giải lao, làm quà vặt khi đi du lịch, hoặc đơn giản
+      là gợi lại ký ức về những góc phố cổ đầy mùi vị.</p>
+      <h4 style="margin-top:20px">Điểm Đặc Biệt</h4>
+      <ul>
+        <li>Đóng gói kín khí – giữ nguyên độ giòn</li>
+        <li>Nguyên liệu tươi sạch từ vùng Quảng Nam</li>
+        <li>Không chất bảo quản độc hại</li>
+        <li>Hương vị chân thực như tại chỗ</li>
+      </ul>`,
+    ingredients: `
+      <h4>Thành Phần Chính</h4>
+      <ul>
+        <li>Bột gạo / bột mì đặc biệt</li>
+        <li>Nhân tôm tươi, thịt heo xay</li>
+        <li>Gia vị: tiêu, tỏi, hành lá, nước mắm nguyên chất</li>
+        <li>Mắm nêm Hội An (đóng gói riêng)</li>
+        <li>Dầu thực vật</li>
+      </ul>
+      <p style="margin-top:12px;color:var(--red);font-size:.86rem">
+        ⚠️ Có thể chứa: Gluten · Hải sản (tôm)
+      </p>`,
+    howTo: `
+      <h4>Hướng Dẫn Sử Dụng</h4>
+      <ol>
+        <li>Mở gói ngay trước khi dùng để giữ độ giòn tốt nhất.</li>
+        <li>Pha gói mắm nêm với ít nước ấm, thêm tỏi ớt theo khẩu vị.</li>
+        <li>Chấm ăn với mắm nêm pha chế, thêm vài lá rau thơm nếu có.</li>
+        <li>Có thể hấp nhẹ 2–3 phút để thưởng thức ấm nóng.</li>
+      </ol>
+      <p style="margin-top:16px;padding:14px 16px;background:var(--cream);border-radius:var(--radius-sm);border-left:3px solid var(--gold);font-size:.88rem">
+        💡 <strong>Mẹo:</strong> Mở gói và ăn ngay để giữ trọn độ giòn. Không để quá 30 phút sau khi mở.
+      </p>`
+  },
+  'gia-vi': {
+    weight: '100g / gói', shelfLife: '24 tháng',
+    servings: '10–15 lần nấu', storage: 'Khô ráo, đậy kín sau khi mở',
+    description: `
+      <h4>Về Sản Phẩm</h4>
+      <p>Gói gia vị đặc sản được nghiên cứu và phối chế từ các nguyên liệu truyền thống Hội An,
+      giúp bạn tái tạo hương vị chuẩn vị phố cổ ngay tại nhà bếp của mình.</p>
+      <p>Mỗi gói chứa đầy đủ gia vị theo tỉ lệ chuẩn, giúp bạn nấu ra một nồi mì hoàn hảo
+      mà không cần kinh nghiệm nấu ăn chuyên sâu.</p>
+      <h4 style="margin-top:20px">Điểm Đặc Biệt</h4>
+      <ul>
+        <li>Công thức gia truyền chính xác từng tỉ lệ</li>
+        <li>Không chứa chất tạo màu nhân tạo</li>
+        <li>Hạn sử dụng 24 tháng – tiết kiệm lâu dài</li>
+        <li>Tiện lợi cho cả người không biết nấu ăn</li>
+      </ul>`,
+    ingredients: `
+      <h4>Thành Phần Gia Vị</h4>
+      <ul>
+        <li>Ngũ vị hương đặc biệt (hồi, quế, đinh hương, thảo quả, tiêu)</li>
+        <li>Tương đen Hội An cô đặc</li>
+        <li>Bột ớt khô Quảng Nam</li>
+        <li>Tỏi và hành khô xay nhuyễn</li>
+        <li>Muối hầm biển Cù Lao Chàm</li>
+        <li>Đường thốt nốt tự nhiên</li>
+      </ul>`,
+    howTo: `
+      <h4>Hướng Dẫn Sử Dụng</h4>
+      <ol>
+        <li>Cho dầu ăn vào chảo, đun nóng vừa.</li>
+        <li>Cho tỏi vào phi thơm đến khi vàng nhạt.</li>
+        <li>Đổ <strong>toàn bộ gói gia vị</strong> vào, đảo đều 1 phút.</li>
+        <li>Cho thịt/tôm vào xào cùng đến khi chín đều.</li>
+        <li>Đổ nước theo hướng dẫn bao bì, đun sôi và nêm nếm.</li>
+        <li>Chan lên mì/bún đã luộc chín, trang trí với rau sống.</li>
+      </ol>
+      <p style="margin-top:16px;padding:14px 16px;background:var(--cream);border-radius:var(--radius-sm);border-left:3px solid var(--gold);font-size:.88rem">
+        💡 <strong>Lưu ý:</strong> Đậy kín sau khi sử dụng. Tránh để gia vị tiếp xúc với độ ẩm cao.
+      </p>`
+  },
+  'qua-tang': {
+    weight: 'Theo bộ sản phẩm', shelfLife: '12 tháng',
+    servings: 'Tùy theo bộ', storage: 'Khô ráo, thoáng mát',
+    description: `
+      <h4>Về Hộp Quà</h4>
+      <p>Hộp quà tặng đặc sản Hội An cao cấp – lựa chọn hoàn hảo cho các dịp lễ, Tết,
+      sinh nhật, kỷ niệm hay quà biếu đối tác. Mỗi bộ sản phẩm được chọn lọc kỹ càng,
+      kết hợp hài hòa giữa các đặc sản Hội An.</p>
+      <p>Hộp thiết kế đẹp mắt, chất liệu cứng cáp, in hình ảnh phố cổ Hội An đặc trưng.</p>
+      <h4 style="margin-top:20px">Phù Hợp Làm Quà Tặng</h4>
+      <ul>
+        <li>Quà Tết Nguyên Đán, Tết Trung Thu</li>
+        <li>Quà biếu khách hàng, đối tác kinh doanh</li>
+        <li>Quà tặng người thân, bạn bè</li>
+        <li>Quà lưu niệm đặc sản Hội An chân thực</li>
+      </ul>`,
+    ingredients: `
+      <h4>Nội Dung Bộ Quà</h4>
+      <ul>
+        <li>Hộp Cao Lầu Hội An đóng hộp chân không</li>
+        <li>Hộp Mì Quảng Tôm Thịt đóng hộp</li>
+        <li>Gói gia vị đặc trưng (tùy bộ)</li>
+        <li>Hộp quà cứng in hình phố cổ Hội An</li>
+        <li>Thiệp chúc mừng có thể ghi tên (theo yêu cầu)</li>
+        <li>Hướng dẫn chế biến chi tiết kèm theo</li>
+      </ul>
+      <p style="margin-top:12px;font-size:.86rem;color:var(--text-light)">
+        * Nội dung chi tiết từng bộ xem trong mô tả. Có thể tùy chỉnh theo yêu cầu.
+      </p>`,
+    howTo: `
+      <h4>Hướng Dẫn Bảo Quản Quà Tặng</h4>
+      <ol>
+        <li>Bảo quản hộp quà nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.</li>
+        <li>Không để hộp tiếp xúc trực tiếp với ẩm ướt.</li>
+        <li>Mở hộp và sử dụng từng sản phẩm theo hướng dẫn riêng bên trong.</li>
+        <li>Kiểm tra hạn sử dụng từng sản phẩm trước khi dùng.</li>
+      </ol>
+      <h4 style="margin-top:18px">Tùy Chỉnh Hộp Quà</h4>
+      <p style="font-size:.9rem;color:var(--text-light)">
+        Muốn tùy chỉnh nội dung hoặc thêm thiệp chúc mừng?
+        <a href="contact.html" style="color:var(--gold-dark);font-weight:600">Liên hệ với chúng tôi</a>
+        – sẵn sàng hỗ trợ theo yêu cầu!
+      </p>`
+  }
+};
+
+/* ── Page state ──────────────────────────────────────────────── */
+let pdCurrentQty = 1;
+let pdProduct    = null;
+
+/* ── Init ────────────────────────────────────────────────────── */
+function initDetailPage() {
+  const id = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+  pdProduct = PRODUCTS.find(p => p.id === id);
+
+  if (!pdProduct) {
+    document.getElementById('pd-main').style.display      = 'none';
+    document.getElementById('pd-not-found').style.display = 'block';
+    document.getElementById('pd-page-title').textContent  = 'Không tìm thấy sản phẩm';
+    document.getElementById('pd-bread-name').textContent  = 'Không tìm thấy';
+    return;
+  }
+  renderDetailPage(pdProduct);
+}
+
+/* ── Render ──────────────────────────────────────────────────── */
+function renderDetailPage(p) {
+  // Title & breadcrumb
+  document.getElementById('page-title').textContent  = p.name + ' – Ẩm Thực Hội An';
+  document.getElementById('pd-page-title').textContent = p.name;
+  document.getElementById('pd-bread-name').textContent = p.name;
+
+  // Main image
+  const mainImg = document.getElementById('pd-main-img');
+  mainImg.src = p.img; mainImg.alt = p.name;
+
+  // 4 thumbnails: extract seed → generate variants
+  const seedMatch = p.img.match(/\/seed\/([^/]+)\//);
+  const seed      = seedMatch ? seedMatch[1] : 'product';
+  const thumbUrls = [
+    p.img,
+    'https://picsum.photos/seed/' + seed + '-b/400/300',
+    'https://picsum.photos/seed/' + seed + '-c/400/300',
+    'https://picsum.photos/seed/' + seed + '-d/400/300',
+  ];
+  document.getElementById('pd-thumbs').innerHTML = thumbUrls.map((url, i) => `
+    <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="switchThumb(this,'${url}')">
+      <img src="${url}" alt="${p.name} ảnh ${i + 1}" loading="lazy">
+    </div>`).join('');
+
+  // Badges
+  const discount = p.originalPrice
+    ? Math.round((1 - p.price / p.originalPrice) * 100) : null;
+  let badgesHTML = '';
+  if (p.badge)  badgesHTML += `<span class="badge ${p.badgeType}">${p.badge}</span> `;
+  if (discount) badgesHTML += `<span class="badge badge-red">Giảm ${discount}%</span>`;
+  document.getElementById('pd-badges').innerHTML = badgesHTML;
+
+  // Name & price
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-price').innerHTML =
+    `<span class="price-current" style="font-size:2rem">${formatPrice(p.price)}</span>` +
+    (p.originalPrice
+      ? `<span class="price-original" style="font-size:1.05rem">${formatPrice(p.originalPrice)}</span>
+         <span style="color:var(--red);font-size:.85rem">Tiết kiệm ${formatPrice(p.originalPrice - p.price)}</span>`
+      : '');
+
+  // Short description
+  document.getElementById('pd-short-desc').textContent = p.desc;
+
+  // Quick info
+  const detail = DETAIL_BY_CATEGORY[p.category] || DETAIL_BY_CATEGORY['mon-kho'];
+  document.getElementById('pd-quick-info').innerHTML = `
+    <div class="quick-info-item">
+      <i class="fas fa-box-open"></i>
+      <div><strong>Trọng lượng</strong><span>${detail.weight}</span></div>
+    </div>
+    <div class="quick-info-item">
+      <i class="fas fa-calendar-check"></i>
+      <div><strong>Hạn sử dụng</strong><span>${detail.shelfLife}</span></div>
+    </div>
+    <div class="quick-info-item">
+      <i class="fas fa-snowflake"></i>
+      <div><strong>Bảo quản</strong><span>${detail.storage}</span></div>
+    </div>
+    <div class="quick-info-item">
+      <i class="fas fa-users"></i>
+      <div><strong>Khẩu phần</strong><span>${detail.servings}</span></div>
+    </div>`;
+
+  // Tab content
+  document.getElementById('tab-description').innerHTML = detail.description;
+  document.getElementById('tab-ingredients').innerHTML = detail.ingredients;
+  document.getElementById('tab-howto').innerHTML       = detail.howTo;
+
+  // Related products (same category first, then fill from others)
+  let related = PRODUCTS.filter(pr => pr.category === p.category && pr.id !== p.id);
+  if (related.length < 3) {
+    const extra = PRODUCTS.filter(pr => pr.id !== p.id && pr.category !== p.category);
+    related = [...related, ...extra].slice(0, 3);
+  } else {
+    related = related.slice(0, 3);
+  }
+  document.getElementById('pd-related').innerHTML = related.map(renderProductCard).join('');
+
+  setTimeout(initAnimations, 80);
+}
+
+/* ── Gallery thumbnail switch ────────────────────────────────── */
+function switchThumb(el, url) {
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const mainImg = document.getElementById('pd-main-img');
+  mainImg.style.opacity = '0';
+  setTimeout(() => { mainImg.src = url; mainImg.style.opacity = '1'; }, 150);
+}
+
+/* ── Quantity ────────────────────────────────────────────────── */
+function changeDetailQty(delta) {
+  pdCurrentQty = Math.max(1, Math.min(20, pdCurrentQty + delta));
+  document.getElementById('pd-qty').textContent = pdCurrentQty;
+}
+
+/* ── Add to cart ─────────────────────────────────────────────── */
+function addDetailToCart(btn) {
+  if (!pdProduct) return;
+  for (let i = 0; i < pdCurrentQty; i++) addToCart(pdProduct.id);
+  if (btn) {
+    btn.classList.add('added');
+    btn.innerHTML = '<i class="fas fa-check"></i> Đã Thêm Vào Giỏ';
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.innerHTML = '<i class="fas fa-cart-plus"></i> Thêm Vào Giỏ';
+    }, 2200);
+  }
+}
+
+/* ── Buy Now ─────────────────────────────────────────────────── */
+function buyNow() {
+  if (!pdProduct) return;
+  cart = [{ id: pdProduct.id, qty: pdCurrentQty }];
+  saveCart();
+  updateCartBadge();
+  openCheckout();
+}
+
+/* ── Copy link ───────────────────────────────────────────────── */
+function copyLink() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      showToast('Đã sao chép đường dẫn sản phẩm!');
+    });
+  } else {
+    showToast('Copy đường dẫn từ thanh địa chỉ trình duyệt nhé!');
+  }
+}
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active'); b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+    document.getElementById('tab-' + btn.dataset.tab)?.classList.add('active');
+  });
+});
+
+/* ── Smooth image transition (add CSS inline) ─────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  const mainImg = document.getElementById('pd-main-img');
+  if (mainImg) mainImg.style.transition = 'opacity .15s ease';
+  initDetailPage();
+});
+</script>
+
+</body>
+</html>

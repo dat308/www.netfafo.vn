@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản Phẩm – Ẩm Thực Hội An</title>
+  <meta name="description" content="Mua đặc sản Hội An đóng hộp: Cao Lầu, Mì Quảng, Hoành Thánh, Gia Vị và Hộp Quà Tặng. Giao hàng toàn quốc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+      <div class="logo-text">
+        <strong>Ẩm Thực Hội An</strong>
+        <span>Đặc Sản Đóng Hộp</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Trang Chủ</a>
+      <a href="products.html">Sản Phẩm</a>
+      <a href="news.html">Tin Tức</a>
+      <a href="contact.html">Liên Hệ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" aria-label="Giỏ hàng">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge hidden">0</span>
+      </button>
+      <button class="menu-toggle" aria-label="Mở menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="nav-overlay"></div>
+<nav class="mobile-nav">
+  <button class="mobile-nav-close" aria-label="Đóng menu"><i class="fas fa-times"></i></button>
+  <a href="index.html">Trang Chủ</a>
+  <a href="products.html">Sản Phẩm</a>
+  <a href="news.html">Tin Tức</a>
+  <a href="contact.html">Liên Hệ</a>
+</nav>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <div class="container">
+    <h1>Đặc Sản Hội An Đóng Hộp</h1>
+    <p>Tất cả sản phẩm đều được đóng gói chân không, bảo quản đến 12 tháng</p>
+    <div class="breadcrumb">
+      <a href="index.html"><i class="fas fa-home"></i> Trang Chủ</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Sản Phẩm</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS PAGE CONTENT -->
+<main class="products-page">
+  <div class="container">
+
+    <!-- Toolbar: Filter + Search -->
+    <div class="products-toolbar">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">
+          <i class="fas fa-th-large"></i> Tất Cả
+        </button>
+        <button class="filter-tab" data-filter="mon-kho">
+          <i class="fas fa-bowl-food"></i> Món Khô
+        </button>
+        <button class="filter-tab" data-filter="an-vat">
+          <i class="fas fa-cookie-bite"></i> Ăn Vặt
+        </button>
+        <button class="filter-tab" data-filter="gia-vi">
+          <i class="fas fa-mortar-pestle"></i> Gia Vị
+        </button>
+        <button class="filter-tab" data-filter="qua-tang">
+          <i class="fas fa-gift"></i> Quà Tặng
+        </button>
+      </div>
+      <div class="toolbar-right">
+        <span class="products-count">14 sản phẩm</span>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-input" placeholder="Tìm sản phẩm..." aria-label="Tìm kiếm sản phẩm">
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid – rendered by JS -->
+    <div class="products-full-grid"></div>
+
+    <!-- Delivery Info Banner -->
+    <div style="margin-top:60px;background:linear-gradient(135deg,var(--dark) 0%,var(--dark-2) 100%);border-radius:var(--radius-lg);padding:32px 36px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:24px;">
+      <div style="display:flex;align-items:center;gap:12px;color:var(--white)">
+        <i class="fas fa-truck" style="font-size:1.8rem;color:var(--gold)"></i>
+        <div>
+          <strong style="display:block;font-family:'Playfair Display',serif">Giao Hàng Toàn Quốc</strong>
+          <span style="font-size:.84rem;color:rgba(255,255,255,.65)">63 tỉnh thành · 2–5 ngày làm việc</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--white)">
+        <i class="fas fa-tag" style="font-size:1.8rem;color:var(--gold)"></i>
+        <div>
+          <strong style="display:block;font-family:'Playfair Display',serif">Miễn Phí Vận Chuyển</strong>
+          <span style="font-size:.84rem;color:rgba(255,255,255,.65)">Cho đơn hàng từ 300.000đ</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--white)">
+        <i class="fas fa-shield-alt" style="font-size:1.8rem;color:var(--gold)"></i>
+        <div>
+          <strong style="display:block;font-family:'Playfair Display',serif">Hoàn Tiền 100%</strong>
+          <span style="font-size:.84rem;color:rgba(255,255,255,.65)">Nếu hàng không đúng mô tả</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--white)">
+        <i class="fas fa-leaf" style="font-size:1.8rem;color:var(--gold)"></i>
+        <div>
+          <strong style="display:block;font-family:'Playfair Display',serif">Nguyên Liệu Sạch</strong>
+          <span style="font-size:.84rem;color:rgba(255,255,255,.65)">Không chất bảo quản độc hại</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+          <div class="logo-text">
+            <strong>Ẩm Thực Hội An</strong>
+            <span>Đặc Sản Đóng Hộp</span>
+          </div>
+        </a>
+        <p>Mang hương vị phố cổ Hội An đến mọi nơi trên đất nước Việt Nam.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sản Phẩm</h4>
+        <ul class="footer-links">
+          <li><a href="products.html?cat=mon-kho"><i class="fas fa-chevron-right"></i> Món Khô Đóng Hộp</a></li>
+          <li><a href="products.html?cat=an-vat"><i class="fas fa-chevron-right"></i> Ăn Vặt Đường Phố</a></li>
+          <li><a href="products.html?cat=gia-vi"><i class="fas fa-chevron-right"></i> Gia Vị Đặc Sản</a></li>
+          <li><a href="products.html?cat=qua-tang"><i class="fas fa-chevron-right"></i> Hộp Quà Tặng</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Thông Tin</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Trang Chủ</a></li>
+          <li><a href="news.html"><i class="fas fa-chevron-right"></i> Tin Tức</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Liên Hệ</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Chính Sách Giao Hàng</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Hệ</h4>
+        <div class="footer-contact-items">
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Trần Phú, Phố Cổ Hội An, Quảng Nam</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i><span>0905 123 456</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i><span>info@amthuchoian.vn</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-clock"></i><span>7:00 – 21:00 mỗi ngày</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Ẩm Thực Hội An. Bản quyền thuộc về chúng tôi.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Chính sách bảo mật</a>
+      <a href="#">Điều khoản sử dụng</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay"></div>
+<aside class="cart-sidebar" aria-label="Giỏ hàng">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> Giỏ Hàng</h3>
+    <button class="cart-close" aria-label="Đóng"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-row"><span>Tạm tính:</span><span class="cart-grand-total">0đ</span></div>
+    <div class="cart-row"><span>Phí vận chuyển:</span><span class="shipping-price">35.000đ</span></div>
+    <div class="cart-row total"><span>Tổng cộng:</span><span class="cart-grand-total">0đ</span></div>
+    <button class="cart-checkout-btn">
+      <i class="fas fa-credit-card"></i> Tiến Hành Đặt Hàng
+    </button>
+    <p class="cart-note"><i class="fas fa-truck"></i> Miễn phí ship đơn từ 300.000đ</p>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" aria-label="Đóng"><i class="fas fa-times"></i></button>
+    <h3><i class="fas fa-receipt" style="color:var(--gold);margin-right:10px"></i>Xác Nhận Đặt Hàng</h3>
+    <div class="order-summary-box">
+      <h4>Tóm tắt đơn hàng</h4>
+      <ul class="order-summary-list"></ul>
+      <div class="order-total-line">
+        <span>Phí ship:</span><span class="modal-shipping">35.000đ</span>
+      </div>
+      <div class="order-total-line">
+        <span>Tổng thanh toán:</span>
+        <span class="order-total" style="font-size:1.2rem">0đ</span>
+      </div>
+    </div>
+    <form class="checkout-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="co-name">Họ và tên *</label>
+          <input type="text" id="co-name" placeholder="Nguyễn Văn A" required>
+        </div>
+        <div class="form-group">
+          <label for="co-phone">Số điện thoại *</label>
+          <input type="tel" id="co-phone" placeholder="09xx xxx xxx" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="checkout-province">Tỉnh / Thành phố *</label>
+        <select id="checkout-province" required></select>
+      </div>
+      <div class="form-group">
+        <label for="co-address">Địa chỉ giao hàng *</label>
+        <input type="text" id="co-address" placeholder="Số nhà, đường, phường/xã, quận/huyện" required>
+      </div>
+      <div class="form-group">
+        <label>Phương thức thanh toán</label>
+        <div style="display:flex;gap:20px;align-items:center;margin-top:4px;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer">
+            <input type="radio" name="payment" value="cod" checked> COD (nhận hàng thanh toán)
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer">
+            <input type="radio" name="payment" value="bank"> Chuyển khoản ngân hàng
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="co-note">Ghi chú (tuỳ chọn)</label>
+        <textarea id="co-note" rows="2" placeholder="Yêu cầu đặc biệt..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary confirm-order-btn" style="width:100%;justify-content:center">
+        <i class="fas fa-check-circle"></i> Xác Nhận Đặt Hàng
+      </button>
+    </form>
+  </div>
+</div>
+
+<button class="scroll-top" aria-label="Lên đầu trang"><i class="fas fa-arrow-up"></i></button>
+<script src="js/main.js"></script>
+
+<!-- Auto-select category from URL param -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cat = new URLSearchParams(window.location.search).get('cat');
+    if (cat) {
+      const tab = document.querySelector(`.filter-tab[data-filter="${cat}"]`);
+      if (tab) {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = cat;
+        filterProducts();
+      }
+    }
+  });
+</script>
+</body>
+</html>
